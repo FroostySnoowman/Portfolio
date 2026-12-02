@@ -1,7 +1,8 @@
+import { pages } from "./pages";
+
 export const profile = {
   name: "Jacob Beal",
-  role: "Computer science grad student and software engineer",
-  focus: "Computer vision and healthcare AI",
+  role: "Software engineer",
   location: "Logan, Utah",
   email: "jacob.j.beal@icloud.com",
   links: {
@@ -10,23 +11,23 @@ export const profile = {
     research: "https://github.com/FroostySnoowman/mybreakpoint-vision-research",
     report: "/research/beal-2026-tennis-vision-report.pdf",
     cv: "/jacob-beal-cv.pdf",
+    resume: "/jacob-beal-resume.pdf",
   },
   summary:
-    "I'm a master's student in computer science at Utah State and a software engineer. I've spent the last few years building software that people use and keeping it running. The tennis app I work on is what got me into computer vision, and I'd like to keep at it in research, especially in healthcare, where a model has to work on patients it never saw in training.",
-  interests: ["Computer vision", "Healthcare AI", "Machine learning", "Software engineering", "Model evaluation"],
+    "I build software. I'm the co-founder and sole engineer of MyBreakPoint, a racket sports app, and a computer science master's student at Utah State University.",
 };
 
 export type Result = { value: number; decimals: number; suffix: string; label: string; detail: string };
 
 export const research = {
   title: "Computer vision for amateur tennis video",
-  venue: "Technical report, Nov 2026 · Independent work, not peer reviewed",
+  venue: "Independent technical report · November 2026",
   summary:
-    "Club and college players film their matches on a phone propped on a fence. The ball is a few pixels wide, the light is anything from noon sun to a dim indoor hall, and most of the video is people walking between points. For MyBreakPoint I built three models that run on the phone for this kind of footage, then tested them on video they never trained on.",
+    "A phone propped on a fence can record a whole tennis match. The ball is only a few pixels wide, and much of the footage is players walking between points. I trained models that run on the phone to track the ball, map the court, and find the points worth watching.",
   results: [
-    { value: 87.9, decimals: 1, suffix: "%", label: "ball within 8 px", detail: "248 visible-ball frames from 7 held-out videos, run causally like the app" },
-    { value: 92, decimals: 0, suffix: "%", label: "points kept whole", detail: "4-fold cross-validation, 42 videos, decode chosen without the scored fold, 3 seeds" },
-    { value: 61.9, decimals: 1, suffix: "%", label: "court within 15 cm", detail: "10 phone videos, also used to pick the checkpoint; 25.1% when trained on broadcast frames" },
+    { value: 87.9, decimals: 1, suffix: "%", label: "of ball locations within 8 px", detail: "218 of 248 visible-ball frames from 7 held-out videos" },
+    { value: 92, decimals: 0, suffix: "%", label: "of points kept whole", detail: "4-fold cross-validation on 42 videos, with decoding tuned outside the fold being scored" },
+    { value: 61.9, decimals: 1, suffix: "%", label: "of court fits within 15 cm", detail: "359 frames from 10 phone videos also used for checkpoint selection" },
   ] satisfies Result[],
   models: [
     {
@@ -51,7 +52,7 @@ export const research = {
       body: "My first split picked overlapping video windows at random, so nearly every validation window had a near copy in training. Splitting by whole clips and videos fixed it, and the scores dropped to ones that meant something.",
     },
     {
-      title: "Tuning on the test data",
+      title: "Tuning on the scored fold",
       body: "My headline point result chose its decoding settings on the same predictions it was scored on. Choosing them on three folds and scoring the fourth took it from 94.2% to 91.9%.",
     },
     {
@@ -72,113 +73,87 @@ export const thesis = {
   body: "Machine learning on NASA and NOAA time series to forecast solar flares and solar energetic particle events.",
 };
 
-export type School = { school: string; degree: string; when: string; detail: string; coursework: string };
+type School = { degree: string; when: string; detail: string };
 
 export const education: School[] = [
   {
-    school: "Utah State University",
     degree: "M.S. Computer Science, thesis track",
-    when: "Aug 2026 to Apr 2027 (expected)",
+    when: "Expected Apr 2027",
     detail: "GPA 4.00 on completed coursework",
-    coursework: "Intelligent Systems, AI in Education, Advanced Algorithms, Large Language Models, Vision-Language Models",
   },
   {
-    school: "Utah State University",
     degree: "B.S. Computer Science",
     when: "Apr 2026",
     detail: "GPA 3.93, summa cum laude, College of Science Dean's List twice",
-    coursework: "Natural Language Processing, Linear Algebra, Statistics, Discrete Mathematics, Theory of Computability",
   },
 ];
 
-export type Role = { org: string; title: string; where?: string; when: string; points: string[] };
+export type Role = { org: string; title: string; when: string; body: string; caseStudy?: string };
+
+export const craftDownUnder = {
+  org: "Craft Down Under",
+  title: "Lead Software Developer · Part-time contract",
+  when: "Feb 2023–present",
+  body: "I lead backend development for a modded Minecraft network with a community of over 300,000 people. Automating ticket triage and routing, along with processing ban appeals, cut staff support workload by about 75%.",
+  caseStudy: pages["craft-down-under"].path,
+} satisfies Role;
 
 export const experience: Role[] = [
   {
     org: "Amazon Ads",
     title: "Software Development Engineer Intern",
-    where: "Seattle, WA",
-    when: "Jun to Aug 2026",
-    points: [
-      "Added campaign-level randomized experiments to the ad bidding system, which couldn't run that kind of experiment before.",
-      "Built a pipeline that precomputes which campaigns are in treatment, with versioned mappings, so bidders look assignments up in memory and manual allocations can be audited.",
-      "Worked across the experiment service, data pipelines, storage, the bidder client and a self-service UI, and tested the whole flow in beta.",
-    ],
+    when: "Jun–Aug 2026",
+    body: "Added campaign-level randomized experiments to the ad bidder. I precomputed assignments so the bidder could look them up in memory, versioned the mappings for auditability, and tested the flow from the configuration UI through the bidder in beta.",
   },
   {
     org: "Break Point Technologies, LLC",
-    title: "Co-founder and software engineer",
-    when: "Dec 2024 to now",
-    points: [
-      "I build and run MyBreakPoint, a scoring, stats and team app for eight racket sports on iOS, Android, the web, Apple Watch and Wear OS.",
-      "Built the on-device ball and court tracking, automatic highlights, and an AI coach that works from your match stats.",
-    ],
+    title: "Co-founder & sole software engineer",
+    when: "Dec 2024–present",
+    body: "I build and run MyBreakPoint across phones, watches, and the web, from the scoring engine and syncing layer to livestreams and on-device computer vision.",
   },
-  {
-    org: "Craft Down Under",
-    title: "Software developer",
-    when: "Feb 2023 to now",
-    points: ["Automation, backend services and APIs for a Minecraft network with more than 300,000 players. The support automation cut staff workload by about 75%."],
-  },
+  craftDownUnder,
   {
     org: "Utah State University",
     title: "IT Service Desk",
-    where: "Logan, UT",
-    when: "Aug 2023 to Jun 2026",
-    points: ["Fixed hardware, software, network and account problems for students, faculty and staff."],
+    when: "Aug 2023–Jun 2026",
+    body: "Helped students, faculty, and staff fix hardware, software, network, and account issues.",
   },
 ];
 
 export const leadership = {
   org: "Utah State University Club Tennis",
-  title: "Captain",
-  when: "2026 to now",
-  body: "I run practices and match days, help new players get settled, and work with the club officers and campus staff.",
+  body: "I run practices and match days and help new players get settled. Building MyBreakPoint took me from keeping score on court to studying what a phone camera can pick up from the fence.",
 };
 
-export type Project = { name: string; line: string; detail: string; stack: string[]; href?: string; linkLabel?: string; logo?: string };
+export const myBreakPoint = {
+  name: "MyBreakPoint",
+  line: "Live scoring, stats, and team tools for eight racket sports.",
+  detail: "Courts don't always have a good connection. I built scoring that works offline and can replay the point history to rebuild scores and stats after a correction. When a device reconnects, live scorecards sync for anyone following the match.",
+  stack: ["React Native", "Expo", "Cloudflare Durable Objects", "Core ML", "ONNX"],
+  href: "https://mybreakpoint.net/",
+  appStore: "https://apps.apple.com/us/app/mybreakpoint-team-manager/id6749466237",
+  caseStudy: pages.mybreakpoint.path,
+};
+
+export type Project = { name: string; detail: string; href?: string; logo: string };
 
 export const projects: Project[] = [
   {
-    name: "MyBreakPoint",
-    line: "Live scoring, stats and teams for racket sports.",
-    detail: "The score and every stat are rebuilt from the point history. Live scorecards run on Durable Objects, the vision runs on the phone, and it ships in 43 languages.",
-    stack: ["Expo", "React Native", "Workers", "D1", "Durable Objects", "ONNX", "Core ML"],
-    href: "https://mybreakpoint.net",
-    linkLabel: "mybreakpoint.net",
-    logo: "/img/brands/mybreakpoint.png",
-  },
-  {
     name: "TicketsX",
-    line: "Support tickets for Discord, with a chat widget for websites.",
-    detail: "Ticket panels, forms, staff teams, encrypted transcripts you can search, and AI summaries. It's installed in Discord communities with more than 80,000 members in total.",
-    stack: ["Python", "discord.py", "React", "TypeScript", "MySQL"],
+    detail: "Support tickets for Discord and the web, with staff routing, searchable encrypted transcripts, and AI summaries. Installed in Discord communities with more than 80,000 members combined.",
     href: "https://ticketsx.xyz",
-    linkLabel: "ticketsx.xyz",
     logo: "/img/brands/ticketsx.webp",
   },
   {
     name: "PortfolioShack",
-    line: "A site builder for freelancers, with multiplayer editing.",
-    detail: "Editing with other people in real time, version history, custom domains through Cloudflare for SaaS, and session replay.",
-    stack: ["React", "Hono", "Workers", "Durable Objects", "Stripe"],
+    detail: "A site builder for freelancers. I built real-time editing, version history, and custom-domain support.",
     href: "https://portfolioshack.com",
-    linkLabel: "portfolioshack.com",
     logo: "/img/brands/portfolioshack.png",
   },
   {
     name: "Top Discord List",
-    line: "A directory of Discord servers and bots, ranked by votes.",
-    detail: "Votes go through a queue with signed webhooks and abuse checks, and seven SDKs share one test suite.",
-    stack: ["React", "Hono", "Workers", "Queues", "Turnstile"],
+    detail: "A directory of Discord servers and bots, ranked by votes. Vote processing uses a queue, signed webhooks, and abuse checks. Seven SDKs share one test suite.",
     href: "https://topdiscordlist.com",
-    linkLabel: "topdiscordlist.com",
     logo: "/img/brands/topdiscordlist.png",
   },
-];
-
-export const skills = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"] },
-  { group: "Machine learning", items: ["PyTorch", "OpenCV", "Model training and evaluation", "Temporal models", "Core ML", "ONNX"] },
-  { group: "Systems", items: ["React Native", "Expo", "React", "Node.js", "Cloudflare Workers, D1, Durable Objects", "AWS", "Git", "Linux"] },
 ];

@@ -1,93 +1,67 @@
-import type { ReactNode } from "react";
-import { profile, research } from "../../content/profile";
-import { ArrowLink, Reveal, Section, SectionHeader } from "../ui";
-import { CourtDemo } from "./CourtDemo";
-import { SegmenterDemo } from "./SegmenterDemo";
-import { SplitDemo } from "./SplitDemo";
-import { TrackingDemo } from "./TrackingDemo";
+import { lazy, Suspense, useState } from "react";
+import { profile, research, thesis } from "../../content/profile";
+
+const ResearchDetails = lazy(() => import("./ResearchDetails"));
 
 export function ResearchSection() {
+  const [showDetails, setShowDetails] = useState(false);
+
   return (
-    <Section id="research">
-      <SectionHeader title={research.title} note={research.venue} lede={research.summary} />
+    <section id="research" className="research-section" aria-labelledby="research-heading">
+      <div className="page-shell portfolio-section">
+        <header className="section-heading" data-reveal>
+          <h2 id="research-heading">Research</h2>
+        </header>
 
-      <Reveal className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <div className="flex flex-wrap gap-x-5">
-          <ArrowLink href={profile.links.report}>Technical report (PDF)</ArrowLink>
-          <ArrowLink href={profile.links.research} external>Code and evaluation</ArrowLink>
-          <ArrowLink href={`${profile.links.research}/blob/main/docs/claims.md`} external>Where each number comes from</ArrowLink>
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <TrackingDemo />
-      </Reveal>
-
-      <Reveal className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        {research.results.map((r) => (
-          <div key={r.label} className="bg-surface p-6 md:p-7">
-            <div className="font-serif text-[52px] leading-none tracking-[-0.02em] text-ink md:text-[60px]">
-              <span className="tabular">{r.value.toFixed(r.decimals)}{r.suffix}</span>
+        <article className="research-overview">
+          <div>
+            <p className="kicker">{research.venue}</p>
+            <h3>{research.title}</h3>
+            <p>{research.summary}</p>
+            <div className="link-group research-links">
+              <a className="text-link" href={profile.links.report} target="_blank" rel="noopener">Technical report (PDF)</a>
+              <a className="text-link" href={profile.links.research} target="_blank" rel="noopener">Code &amp; evaluation</a>
+              <a className="text-link" href={profile.links.cv} target="_blank" rel="noopener">Academic CV (PDF)</a>
             </div>
-            <div className="mt-3 text-[15px] font-medium text-ink">{r.label}</div>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{r.detail}</p>
           </div>
-        ))}
-      </Reveal>
+          <figure className="research-figure">
+            <img src="/demo/court-frame.jpg" alt="A doubles match filmed from behind the baseline at an outdoor tennis court" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption>Footage from a match held out of training</figcaption>
+          </figure>
+        </article>
 
-      <div className="mt-20 grid gap-14 md:mt-28">
-        <ModelBlock name={research.models[0]!.name} line={research.models[0]!.line}>
-          <p className="text-[15px] leading-relaxed text-ink-soft">
-            It isn't significantly better than the WASB-SBDT model it learned from (84.7% through the same tracker), though it raised fewer false alarms on these frames and it runs live on the phone. Heavy compression is its one consistent weakness: on six test videos it falls from 88.5% to 67.7% at CRF 36. Resolution, frame rate and resize method made no clear difference.
-          </p>
-        </ModelBlock>
+        <dl className="research-results">
+          {research.results.map((result) => (
+            <div key={result.label}>
+              <dt>{result.label}</dt>
+              <dd className="result-value">{result.value.toFixed(result.decimals)}{result.suffix}</dd>
+              <dd className="result-detail">{result.detail}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <ModelBlock name={research.models[1]!.name} line={research.models[1]!.line}>
-          <CourtDemo />
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-            My first version was trained on broadcast footage. It got 97.5% of broadcast frames within 15 cm but only 25.1% of phone frames, and since the tracker waits for a court lock, live tracking struggled. Training on amateur frames brought it to 53.5% per frame and 61.9% with a 12-frame median. Those ten videos were also used to pick the checkpoint, so the real number is probably a bit lower, and four of them still fail.
-          </p>
-        </ModelBlock>
+        <details className="research-disclosure" onToggle={(event) => setShowDetails(event.currentTarget.open)}>
+          <summary>Interactive demos and evaluation notes</summary>
+          {showDetails ? (
+            <Suspense fallback={<p className="demo-loading" role="status">Loading the demos…</p>}>
+              <ResearchDetails />
+            </Suspense>
+          ) : null}
+        </details>
 
-        <ModelBlock name={research.models[2]!.name} line={research.models[2]!.line}>
-          <SegmenterDemo />
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-            Across 42 labeled videos and three seeds, it keeps 91.9% to 92.4% of points whole and cuts about half the dead time, with decoding settings chosen without the fold being scored. The match above is one I recorded, and none of the models saw it in training. Its audio track turned out to be silent, so the model also had to manage without the sound it was trained to use.
-          </p>
-        </ModelBlock>
-      </div>
-
-      <div className="mt-20 md:mt-28">
-        <Reveal className="mb-8 max-w-2xl">
-          <h3 className="font-serif text-[28px] font-medium leading-tight tracking-[-0.01em] text-ink md:text-[34px]">What I got wrong along the way</h3>
-          <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">A lot of this project was finding out where my own numbers were wrong. All of this is written up in the report.</p>
-        </Reveal>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <Reveal>
-            <SplitDemo />
-          </Reveal>
-          <Reveal className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-            {research.rigor.map((r) => (
-              <div key={r.title} className="bg-surface p-5">
-                <h4 className="text-[15px] font-semibold leading-snug text-ink">{r.title}</h4>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted">{r.body}</p>
-              </div>
-            ))}
-          </Reveal>
+        <div id="thesis" className="thesis-row">
+          <div>
+            <p className="kicker">{thesis.status}</p>
+            <h3>{thesis.title}</h3>
+            <p className="entry-role">Advisor {thesis.advisor}</p>
+            <p>{thesis.body}</p>
+          </div>
+          <div>
+            <h3>Research interests</h3>
+            <p>How can we tell whether a model will hold up when the data comes from somewhere new? In tennis, camera placement, lighting, and compression matter. I'd like to study how to evaluate vision and multimodal models in healthcare, where data can vary across patients, devices, and clinical settings.</p>
+          </div>
         </div>
       </div>
-    </Section>
-  );
-}
-
-function ModelBlock({ name, line, children }: { name: string; line: string; children: ReactNode }) {
-  return (
-    <Reveal className="grid gap-6 md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] md:gap-10">
-      <div>
-        <h3 className="font-serif text-[26px] font-medium leading-tight tracking-[-0.01em] text-ink md:text-[30px]">{name}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{line}</p>
-      </div>
-      <div>{children}</div>
-    </Reveal>
+    </section>
   );
 }

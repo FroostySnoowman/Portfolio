@@ -1,106 +1,55 @@
-import { motion } from "motion/react";
-import { education, experience, leadership, profile, skills, thesis } from "../content/profile";
-import { EASE, Reveal, Section, SectionHeader, Tag } from "./ui";
-
-export function Thesis() {
-  return (
-    <Section id="thesis">
-      <SectionHeader title={thesis.title} note={`${thesis.status}, advised by ${thesis.advisor}`} lede={thesis.body} />
-      <Reveal className="flex flex-wrap gap-2">
-        {profile.interests.map((interest) => (
-          <Tag key={interest}>{interest}</Tag>
-        ))}
-      </Reveal>
-    </Section>
-  );
-}
-
-export function Education() {
-  return (
-    <Section id="education">
-      <SectionHeader title="Education" note="Utah State University, Logan, Utah" />
-      <div className="grid gap-6 md:grid-cols-2">
-        {education.map((school, k) => (
-          <Reveal key={school.degree} delay={k * 0.08} className="rounded-2xl border border-line bg-surface p-6 md:p-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-serif text-[24px] font-medium leading-tight text-ink">{school.degree}</h3>
-              <span className="tabular text-[13px] text-muted">{school.when}</span>
-            </div>
-            <p className="mt-2 text-[15px] font-medium text-accent">{school.detail}</p>
-            <p className="mt-4 text-[14px] leading-relaxed text-muted">
-              <span className="text-ink-soft">Coursework: </span>
-              {school.coursework}
-            </p>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
+import { education, experience, leadership, profile } from "../content/profile";
 
 export function Experience() {
   return (
-    <Section id="experience">
-      <SectionHeader title="Work" />
-      <ol className="relative border-l border-line">
-        {experience.map((role, k) => (
-          <motion.li
-            key={role.org}
-            className="relative list-none pb-12 pl-8 last:pb-0 md:pl-12"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-            transition={{ duration: 0.8, ease: EASE, delay: k * 0.05 }}
-          >
-            <div>
-              <span className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full border-2 border-bg bg-accent" aria-hidden="true" />
-              <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
-                <div>
-                  <h3 className="text-[18px] font-semibold text-ink">{role.org}</h3>
-                  <p className="text-[15px] text-ink-soft">{role.title}</p>
-                </div>
-                <div className="tabular text-[13px] text-muted md:text-right">
-                  {role.when}
-                  {role.where ? <div>{role.where}</div> : null}
-                </div>
-              </div>
-              <ul className="mt-4 grid max-w-3xl gap-2">
-                {role.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
-                    <span className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden="true" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+    <section id="experience" className="page-shell portfolio-section" aria-labelledby="experience-heading">
+      <header className="section-heading section-heading-with-link" data-reveal>
+        <h2 id="experience-heading">Experience</h2>
+        <a className="text-link" href={profile.links.resume} target="_blank" rel="noopener">View resume (PDF)</a>
+      </header>
+      <div className="experience-list">
+        {experience.map((role) => (
+          <article className="experience-row" key={role.org}>
+            <div className="experience-identity">
+              <h3>{role.org}</h3>
+              <p className="entry-role">{role.title}</p>
             </div>
-          </motion.li>
+            <p className="entry-date">{role.when}</p>
+            <div className="experience-description">
+              <p>{role.body}</p>
+              {role.caseStudy && <a className="text-link case-link" href={role.caseStudy}>Read the contract case study</a>}
+            </div>
+          </article>
         ))}
-      </ol>
-      <Reveal className="mt-14 rounded-2xl border border-line bg-surface p-6 md:p-7">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <div className="text-[13px] font-medium text-muted">Leadership</div>
-            <h3 className="mt-1 text-[18px] font-semibold text-ink">{leadership.org}</h3>
-            <p className="text-[15px] text-ink-soft">{leadership.title}</p>
-          </div>
-          <span className="tabular text-[13px] text-muted">{leadership.when}</span>
+      </div>
+    </section>
+  );
+}
+
+export function About() {
+  return (
+    <section id="about" className="page-shell portfolio-section" aria-labelledby="about-heading">
+      <header className="section-heading" data-reveal>
+        <h2 id="about-heading">Education &amp; tennis</h2>
+      </header>
+      <div className="about-grid">
+        <div id="education">
+          <h3>Utah State University</h3>
+          <ul className="education-list" aria-label="Degrees">
+            {education.map((school) => (
+              <li key={school.degree}>
+                <p className="entry-role">{school.degree}</p>
+                <p>{school.when} · {school.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-soft">{leadership.body}</p>
-      </Reveal>
-      <Reveal className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        {skills.map((group) => (
-          <div key={group.group} className="bg-surface p-6">
-            <div className="text-[13px] font-medium text-ink-soft">{group.group}</div>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <li key={item} className="rounded-md bg-sunken px-2 py-1 text-[13px] text-ink-soft">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </Reveal>
-    </Section>
+        <div>
+          <h3>Club tennis captain</h3>
+          <p className="entry-role">{leadership.org}</p>
+          <p className="club-description">{leadership.body}</p>
+        </div>
+      </div>
+    </section>
   );
 }

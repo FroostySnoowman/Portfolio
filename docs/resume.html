@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacob Beal | Software Engineering Resume</title>
+  <style>
+    @page { size: letter; margin: 0.55in 0.62in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #19212e; font: 10.5pt/1.39 Arial, sans-serif; }
+    main { max-width: 7.26in; margin: auto; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1 { font-size: 29pt; letter-spacing: -0.06em; line-height: 1.05; }
+    .role { margin-top: 3pt; font-size: 13pt; font-weight: bold; }
+    .contact { margin-top: 5pt; color: #465365; }
+    a { color: #23429c; text-decoration: none; }
+    h2 { margin-block: 12pt 6pt; padding-bottom: 4pt; border-bottom: 1px solid #bdc7d6; font-size: 11pt; letter-spacing: 0.03em; }
+    article + article { margin-top: 7pt; }
+    .entry { display: flex; justify-content: space-between; gap: 8pt; align-items: baseline; }
+    h3 { font-size: 10.7pt; }
+    .date { color: #465365; white-space: nowrap; }
+    ul { margin-top: 3pt; padding-left: 15pt; }
+    li + li { margin-top: 2pt; }
+    .skills p + p { margin-top: 3pt; }
+    @media screen { main { padding: 1rem; } }
+    @media screen and (max-width: 460px) { .entry { display: block; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Jacob Beal</h1>
+      <p class="role">Software Engineer</p>
+      <p class="contact">
+        Logan, UT · <a href="mailto:jacob.j.beal@icloud.com">jacob.j.beal@icloud.com</a> ·
+        <a href="https://jacobjbeal.com/">jacobjbeal.com</a> ·
+        <a href="https://www.linkedin.com/in/jacobjbeal/">LinkedIn</a> ·
+        <a href="https://github.com/FroostySnoowman">GitHub</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+      <article>
+        <div class="entry">
+          <h3>Amazon Ads | Software Development Engineer Intern</h3>
+          <p class="date">Jun–Aug 2026</p>
+        </div>
+        <ul>
+          <li>Enabled campaign-level randomized experiments in a latency-sensitive ad bidding system by precomputing versioned treatment assignments for in-memory lookup and audit.</li>
+          <li>Implemented changes across experiment services, data pipelines, storage, the bidder client, and a self-service UI. Validated the manual allocation workflow end to end in beta.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="entry">
+          <h3><a href="https://jacobjbeal.com/work/mybreakpoint/">MyBreakPoint</a> | Co-founder &amp; Sole Software Engineer</h3>
+          <p class="date">Dec 2024–Present</p>
+        </div>
+        <ul>
+          <li>Built and shipped a scoring, analytics, and team platform for eight racket sports across iOS, Android, web, Apple Watch, and Wear OS.</li>
+          <li>Designed offline-first scoring and sync. Replayed point history to rebuild scores and stats after corrections and published live scorecards through Cloudflare Durable Objects.</li>
+          <li>Integrated on-device tennis ball and court tracking with Core ML and ONNX. Located the ball within 8 pixels on 218 of 248 visible-ball frames from seven held-out videos.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="entry">
+          <h3><a href="https://jacobjbeal.com/work/craft-down-under/">Craft Down Under</a> | Lead Software Developer (Part-Time Contract)</h3>
+          <p class="date">Feb 2023–Present</p>
+        </div>
+        <ul>
+          <li>Automated ticket triage, staff routing, and ban appeals, reducing staff support workload by an estimated 75% for a modded Minecraft community with 300,000+ members.</li>
+          <li>Lead backend work for account linking, player data, and in-game progression using Python, Redis, SQLite, and aiohttp. Diagnose production issues and review team services.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Project</h2>
+      <p><strong><a href="https://ticketsx.xyz">TicketsX</a></strong> · Built Discord and web support tools with staff routing and searchable encrypted transcripts. Installed in Discord communities totaling 80,000+ members.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <article>
+        <div class="entry">
+          <h3>Utah State University | M.S. Computer Science, Thesis Track</h3>
+          <p class="date">Expected Apr 2027</p>
+        </div>
+        <p>4.00 GPA on completed coursework</p>
+      </article>
+      <article>
+        <div class="entry">
+          <h3>Utah State University | B.S. Computer Science</h3>
+          <p class="date">Apr 2026</p>
+        </div>
+        <p>3.93 GPA, summa cum laude</p>
+      </article>
+    </section>
+
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <p><strong>Languages</strong> · Python, TypeScript, JavaScript, Java, SQL</p>
+      <p><strong>Systems</strong> · React Native, Expo, React, Node.js, Cloudflare Workers and Durable Objects, AWS, Redis, SQLite, Git, Linux</p>
+      <p><strong>Applied ML</strong> · PyTorch, OpenCV, model evaluation, Core ML, ONNX</p>
+    </section>
+  </main>
+</body>
+</html>

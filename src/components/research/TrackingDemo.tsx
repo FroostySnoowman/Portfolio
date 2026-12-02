@@ -121,7 +121,24 @@ export function TrackingDemo() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !data) return;
+    const canvas = canvasRef.current;
+    if (!video || !canvas || !data) return;
+
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    video.addEventListener("loadedmetadata", draw);
+    video.addEventListener("seeked", draw);
+    draw();
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("loadedmetadata", draw);
+      video.removeEventListener("seeked", draw);
+    };
+  }, [data, draw, layers]);
+
+  useEffect(() => {
+    if (!data || !playing) return;
     let handle = 0;
     const loop = () => {
       draw();
@@ -129,7 +146,7 @@ export function TrackingDemo() {
     };
     handle = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(handle);
-  }, [data, draw]);
+  }, [data, draw, playing]);
 
   useEffect(() => {
     const node = wrapRef.current;
@@ -151,7 +168,7 @@ export function TrackingDemo() {
     if (!video) return;
     if (video.paused) {
       setUserPaused(false);
-      void video.play();
+      void video.play().catch(() => undefined);
     } else {
       setUserPaused(true);
       video.pause();
@@ -225,7 +242,7 @@ export function TrackingDemo() {
                 aria-pressed={active}
                 title={layer.hint}
                 onClick={() => setLayers((value) => ({ ...value, [layer.key]: !value[layer.key] }))}
-                className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${active ? "border-ink bg-ink text-bg" : "border-line-strong text-muted hover:border-ink hover:text-ink"}`}
+                className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium ${active ? "border-ink bg-ink text-bg" : "border-line-strong text-muted hover:border-ink hover:text-ink"}`}
               >
                 <span className={`h-2 w-2 rounded-full ${layer.key === "ball" ? "bg-[#fad632]" : layer.key === "court" ? "bg-[#34d3b1]" : "bg-emerald-500"}`} />
                 {layer.label}
@@ -252,7 +269,7 @@ function ClipTimeline({ data, time, duration, onSeek }: { data: Rally | null; ti
   const thresholdY = data ? height - 26 - data.threshold * (height - 30) : 0;
 
   return (
-    <div className="relative">
+    <div className="relative rounded-sm focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent">
       <svg viewBox={`0 0 ${width} ${height}`} className="h-16 w-full" preserveAspectRatio="none" aria-hidden="true">
         {data && <line x1="0" x2={width} y1={thresholdY} y2={thresholdY} stroke="var(--line-strong)" strokeDasharray="6 6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />}
         <path d={curve} fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" />

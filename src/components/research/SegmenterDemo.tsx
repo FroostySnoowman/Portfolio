@@ -128,9 +128,9 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
     <div className="flex flex-col-reverse justify-end">
       <dt className="text-[12px] leading-snug text-muted">
         {label}
-        {note ? <span className="block text-[11px] opacity-80">{note}</span> : null}
+        {note ? <span className="block text-[13px]">{note}</span> : null}
       </dt>
-      <dd className="tabular font-serif text-2xl text-ink sm:text-[28px]">{value}</dd>
+      <dd className="tabular text-2xl font-semibold text-ink sm:text-[28px]">{value}</dd>
     </div>
   );
 }

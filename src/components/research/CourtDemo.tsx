@@ -149,11 +149,11 @@ export function CourtDemo() {
         <dl className="grid grid-cols-2 gap-3 border-t border-line pt-3">
           <div>
             <dt className="text-[12px] text-muted">Inlier keypoints</dt>
-            <dd className="tabular font-serif text-2xl text-ink">{count}<span className="text-base text-muted"> / 14</span></dd>
+            <dd className="tabular text-2xl font-semibold text-ink">{count}<span className="text-base font-normal text-muted"> / 14</span></dd>
           </div>
           <div>
             <dt className="text-[12px] text-muted">Mean court error</dt>
-            <dd className="tabular font-serif text-2xl text-ink">{data ? Math.round(data.errorCm) : "-"}<span className="text-base text-muted"> cm</span></dd>
+            <dd className="tabular text-2xl font-semibold text-ink">{data ? Math.round(data.errorCm) : "-"}<span className="text-base font-normal text-muted"> cm</span></dd>
           </div>
         </dl>
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">

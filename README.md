@@ -1,6 +1,6 @@
 # jacobjbeal.com
 
-My personal site. I'm a computer science grad student at Utah State University and a software engineer, and this is where my research, work and projects live.
+My personal site. I'm a software engineer and computer science grad student at Utah State University. This is where my projects, work experience, and research live.
 
 ![The home page](docs/home.png)
 
@@ -12,7 +12,7 @@ The models, the evaluation code and the technical report are in [mybreakpoint-vi
 
 ## How it's put together
 
-It's a static site: React 19, TypeScript, Vite, Tailwind 4 and Motion, with no server code. The contact section builds an email draft from a short template and opens it in your mail app or Gmail, so there's nothing to host besides the files.
+The site uses React 19, TypeScript, Vite, and Tailwind 4. Contact links open email drafts, and the research demos load when the reader expands them. Everything is served as static files.
 
 ## Running it locally
 
@@ -36,6 +36,8 @@ That builds the site into `dist/` and uploads it. Any other static host works to
 ## Changing things
 
 - Nearly all of the text is in [`src/content/profile.ts`](src/content/profile.ts).
-- The CV is [`public/jacob-beal-cv.pdf`](public/jacob-beal-cv.pdf). Swap the file to update it.
+- The software resume is [`public/jacob-beal-resume.pdf`](public/jacob-beal-resume.pdf). Edit [`docs/resume.html`](docs/resume.html) and print it to PDF on US Letter to update it.
+- The academic CV is [`public/jacob-beal-cv.pdf`](public/jacob-beal-cv.pdf). Swap the file to update it.
+- Case study copy lives in [`src/components/work/CaseStudy.tsx`](src/components/work/CaseStudy.tsx). The metadata for direct links and in-site navigation comes from [`src/content/pages.ts`](src/content/pages.ts).
 - The demo clip and the model output it draws are in [`public/demo/`](public/demo).
 - The demo components are in [`src/components/research/`](src/components/research). They only run while they're on screen, and they stay still for anyone who has reduced motion turned on.

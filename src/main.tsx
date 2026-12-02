@@ -1,12 +1,4 @@
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource-variable/newsreader";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App";
-import "./styles.css";
+import { HomePage } from "./components/HomePage";
+import { mountPortfolio } from "./mount";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+mountPortfolio("home", HomePage);

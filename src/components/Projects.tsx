@@ -1,37 +1,56 @@
-import { projects } from "../content/profile";
-import { Reveal, Section, SectionHeader } from "./ui";
+import { craftDownUnder, myBreakPoint, projects } from "../content/profile";
 
 export function Projects() {
   return (
-    <Section id="projects">
-      <SectionHeader title="Things I've built" lede="Apps and services I built and still keep running. Most of what I know about shipping software, and fixing it when it breaks, came from these." />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((project, k) => (
-          <Reveal key={project.name} delay={(k % 2) * 0.06}>
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]"
-            >
-              <div className="flex items-center gap-3">
-                {project.logo ? <img src={project.logo} alt="" width="36" height="36" className="h-9 w-9 rounded-lg object-contain ring-1 ring-line" loading="lazy" /> : null}
-                <h3 className="text-[17px] font-semibold text-ink">{project.name}</h3>
-              </div>
-              <p className="mt-4 text-[15px] font-medium leading-snug text-ink-soft">{project.line}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">{project.detail}</p>
-              <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
-                {project.stack.map((item) => (
-                  <span key={item} className="rounded-md bg-sunken px-2 py-0.5 text-[12px] text-muted">
-                    {item}
-                  </span>
-                ))}
-              </div>
-              {project.linkLabel ? <span className="mt-4 text-[13px] font-medium text-accent transition-transform duration-300 group-hover:translate-x-0.5">{project.linkLabel} ↗</span> : null}
-            </a>
-          </Reveal>
+    <section id="projects" className="page-shell portfolio-section" aria-labelledby="work-heading">
+      <header className="section-heading" data-reveal>
+        <h2 id="work-heading">Selected work</h2>
+      </header>
+
+      <article id="mybreakpoint" className="featured-project" data-reveal>
+        <div className="featured-copy">
+          <p className="kicker">Co-founder &amp; sole engineer</p>
+          <h3>{myBreakPoint.name}</h3>
+          <p className="featured-lede">{myBreakPoint.line}</p>
+          <p>{myBreakPoint.detail}</p>
+          <p className="project-stack">{myBreakPoint.stack.join(" · ")}</p>
+          <div className="link-group">
+            <a className="text-link case-link" href={myBreakPoint.caseStudy}>Engineering case study</a>
+            <a className="text-link" href={myBreakPoint.href} target="_blank" rel="noopener">Visit MyBreakPoint</a>
+            <a className="text-link" href={myBreakPoint.appStore} target="_blank" rel="noopener">App Store</a>
+            <a className="text-link" href="#research">Computer vision</a>
+          </div>
+        </div>
+        <figure className="project-figure">
+          <div className="product-screens">
+            <img src="/img/work/mybreakpoint-scoring-1.webp" alt="" width="600" height="1300" loading="lazy" decoding="async" />
+            <img src="/img/work/mybreakpoint-scoring-2.webp" alt="MyBreakPoint's live scoring screen with buttons for serves, returns, and faults" width="600" height="1300" loading="lazy" decoding="async" />
+            <img src="/img/work/mybreakpoint-scoring-3.webp" alt="" width="600" height="1300" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>Point-by-point scoring on iOS</figcaption>
+        </figure>
+      </article>
+
+      <article className="contract-highlight">
+        <div>
+          <p className="kicker">Contract work</p>
+          <h3>{craftDownUnder.org}</h3>
+        </div>
+        <p>Support and moderation automation cut staff support workload by an estimated 75% for a modded Minecraft network.</p>
+        <a className="text-link case-link" href={craftDownUnder.caseStudy}>Contract case study</a>
+      </article>
+
+      <div className="project-list">
+        {projects.map((project) => (
+          <article className="project-row" key={project.name}>
+            <div className="project-identity">
+              <img src={project.logo} alt="" width="36" height="36" loading="lazy" />
+              <h3>{project.href ? <a className="text-link" href={project.href} target="_blank" rel="noopener">{project.name}</a> : project.name}</h3>
+            </div>
+            <p>{project.detail}</p>
+          </article>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }
